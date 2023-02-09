@@ -178,7 +178,7 @@ def forward(self, x):
 from ultralytics import YOLO
 
 # load yolov8 segment model
-model = YOLO("/home/tianzx/AI/pre_weights/test/yolov8/normal/yolov8s-seg.pt")
+model = YOLO("/home/tianzx/AI/pre_weights/test/yolov8/models/yolov8s-seg.pt")
 
 # Use the model
 success = model.export(format="onnx", opset=12, simplify=True)
