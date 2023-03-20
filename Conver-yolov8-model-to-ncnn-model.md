@@ -172,6 +172,8 @@ def forward(self, x):
     return pred
 ```
 
+#### 3.1.3 Convert yolov8 segment model to onnx model
+
 - `export.py`
 
 ```bash
