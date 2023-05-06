@@ -928,6 +928,7 @@ $ mkdir build && cd build
 $ cmake ..
 $ make -j$(nproc)
 $ cp ncnn-yolov8s-seg ../
+$ cd ../
 $ ./ncnn-yolov8s-seg /home/tianzx/Pictures/coco_sample.png 
 15 = 0.92688 at 12.03 52.23 305.47 x 420.98
 15 = 0.89253 at 344.51 25.41 294.49 x 346.10
