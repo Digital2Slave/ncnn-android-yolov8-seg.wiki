@@ -7,7 +7,7 @@ $ cd ultralytics
 $ git checkout b9b0fd8bf409c822b7fcb21d65722b242f5307fc 
 $ pip install -r  requirements.txt
 ```
-### 1.1 modify `forward` method of  `class C2f(nn.Module):`
+### 1.1 Modify `forward` method of  `class C2f(nn.Module):`
 
 ```
     def forward(self, x):
@@ -23,7 +23,7 @@ $ pip install -r  requirements.txt
         return self.cv2(torch.cat(x, 1))
 ```
 
-### 1.2 modify `forward` method of  `class Detect(nn.Module):`
+### 1.2 Modify `forward` method of  `class Detect(nn.Module):`
 
 ```
     def forward(self, x):
@@ -59,7 +59,7 @@ $ pip install -r  requirements.txt
         # return y if self.export else (y, x)
 ```
 
-### 1.3 modify `forward` method of  `class Segment(Detect):`
+### 1.3 Modify `forward` method of  `class Segment(Detect):`
 
 ```
     def forward(self, x):
@@ -76,7 +76,7 @@ $ pip install -r  requirements.txt
         return (torch.cat([x, mc], 1).permute(0, 2, 1), p.view(bs, self.nm, -1)) if self.export else (torch.cat([x[0], mc], 1), (x[1], mc, p))
 ```
 
-### 1.4 create `convert_seg.py` file under `~/Github/ultralytics` folder
+### 1.4 Create `convert_seg.py` file under `~/Github/ultralytics` folder
 
 ```
 from ultralytics import YOLO
@@ -90,7 +90,7 @@ success = model.export(task="segment", format="onnx", opset=12, imgsz=640, simpl
 
 ## 2. Conver onnx to ncnn
 
-### 2.1 build ncnn
+### 2.1 Build ncnn
 ```
 $ cd ~/Github/
 $ git clone https://github.com/Tencent/ncnn.git
@@ -105,7 +105,7 @@ $ make -j$(nproc)
 $ sudo make install
 ```
 
-### 2.2 convert onnx to ncnn
+### 2.2 Convert onnx to ncnn
 ```
 $ cd /home/tianzx/ai_model/seg/pf_phone_seg/
 $ onnx2ncnn pf_phone_yolov8n_seg.onnx pf_phone_yolov8n_seg.param pf_phone_yolov8n_seg.bin
@@ -113,9 +113,9 @@ $ ls
 pf_phone_yolov8n_seg.bin  pf_phone_yolov8n_seg.onnx  pf_phone_yolov8n_seg.param  pf_phone_yolov8n_seg.pt
 ```
 
-## 3. Test.
+## 3. Test
 
-### 3.1 create `CMakeLists.txt` and `pf_phone_yolov8n_seg.cpp`
+### 3.1 Create `CMakeLists.txt` and `pf_phone_yolov8n_seg.cpp`
 
 - `CMakeLists.txt`
 
@@ -754,7 +754,7 @@ As the `pf_phone_yolov8n_seg.pt` model is one instance segment model.
 
 2. modify `class_names` and `colors` variables in `static void draw_objects(const cv::Mat& bgr, const std::vector<Object>& objects)` function.
 
-### 3.2 test
+### 3.2 Build and Test
 
 ```
 $ cd /home/tianzx/ai_model/seg/pf_phone_seg/
